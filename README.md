@@ -1,5 +1,7 @@
 # Dialectic and Deconstruction Solutions (DDS)
 
+<img src="assets/dds-acorn.png" alt="The DDS acorn" width="120">
+
 Run any complex problem, any proposed solution, or any solution already in use through the DDS Engine v12.0 and receive a complete 8-phase blueprint: problem framing, deconstruction to a viable upstream entry point, the dialectic tensions in play, a mechanism with a feasibility check, a readiness audit, a narrative synthesis, component status, and a menu of next steps.
 
 DDS was created by William Hambleton Bishop, MA, LPC, LMFT. The method, the book, and a library of published blueprints are at https://solvesomething.com.
