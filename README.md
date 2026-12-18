@@ -19,8 +19,8 @@ After the blueprint, choose from the Phase 8 menu: publish, solve the next compo
 
 ## What you get
 
-- The complete eight-phase blueprint in the chat, with tables and diagrams built from the analysis.
-- A complete HTML export of the same blueprint at the end, portable by default.
+- The complete eight-phase blueprint in the chat, opened by a short editorial, with tables and a diagram built from the analysis.
+- On request, the same blueprint as a self-contained styled page. Say "make the page" after a run.
 - Once started, DDS stays on for the conversation. Say "Exit DDS" to leave.
 
 ## What is inside
@@ -28,7 +28,7 @@ After the blueprint, choose from the Phase 8 menu: publish, solve the next compo
 One skill, `run-dds`, with these files:
 
 - The DDS Engine v12.0 and the Unified Master Knowledge Base v12.0, which are the method.
-- The Visual Blueprint Output specification, which governs the tables, diagrams and HTML export.
+- The Visual Blueprint Output specification and a page template, which govern the HTML export.
 - `assets/dds-blueprint.css`, the stylesheet for the exported page. It uses system fonts and loads nothing from the internet.
 - `scripts/build_export.py`, which wraps a finished blueprint into one self-contained HTML file.
 - `scripts/check_export.py`, which checks that file's structure.
