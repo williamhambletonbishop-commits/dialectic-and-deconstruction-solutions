@@ -14,13 +14,23 @@ These notes adapt the plugin to Claude. Everything else in this file applies as 
 
 - **Activation.** This skill starts when the user invokes `/run-dds`, asks for DDS by name, or continues an existing DDS blueprint. From that point the ALWAYS-ON rules below govern the conversation. Leave DDS only when the user says "Exit DDS" or "Stop engine", or plainly moves to unrelated work.
 - **Version line.** The Engine's startup menu and book-detection notices are skipped, as stated below. Do not print a "loaded" banner.
-- **Chat visuals.** Use Markdown tables for tradeoffs, weights, scores and measures. For a loop, a branching decision or a timeline, draw an inline diagram when the session has a tool for inline visuals; otherwise use a labeled sequence or decision table. Build every aid from the actual analysis.
-- **Plain language first.** The purpose of the display is to make a complex philosophy understandable. In chat, open each phase with its plain purpose line from the table in the visual reference, define each method term in one plain sentence the first time it appears, and give every number with its unit and what it counts.
-- **HTML handoff: one body, two destinations.** Always write the export body as the `<div class="dds-blueprint">` fragment in the SolveSomething class contract of the visual reference, whatever the destination. Give each phase summary figure the classes `dds-summary-label`, `dds-summary-title` and `dds-summary-points` (mark the emphasized point `is-focus`) in place of inline styles. Save the body to a file and the one DDS Editorial paragraph to a plain-text file, then run the builder that sits beside this file:
-  - Default, and any destination other than SolveSomething: `python3 scripts/build_export.py body.html --title "<post title>" --editorial editorial.txt -o <short-name>.html`. The result is a self-contained styled page: the bundled stylesheet `assets/dds-blueprint.css` inlined, the title, the editorial, a phase menu and the colophon. This page is the portable export. It replaces the unstyled portable HTML described in the visual reference.
-  - SolveSomething WordPress: add `--wordpress` to get the paste-ready fragment, with no colophon.
+- **Chat first, page on request.** A full run delivers the complete eight-phase blueprint in the chat and nothing else. After the Phase 8 menu, add one line: "Want this as a styled page? Say 'make the page' for a self-contained HTML version, or 'WordPress' for the SolveSomething paste fragment." Build an export only when the user asks for it, chooses Publish, or asked for a page, file, HTML or WordPress output in the original request. This overrides every instruction below and in the visual reference that makes two presentations the default.
+- **Chat blueprint.** Begin with the short DDS Editorial paragraph (roughly 100-140 words: the real tension and what each side protects, the upstream entry point, the proposal and why it fits). Then the Blueprint Header and the eight phases. Open each phase with its plain purpose in italics:
+  1. Problem framing - Decide what we're trying to change.
+  2. Deconstruction - Find a cause we can act on.
+  3. Dialectics - See what each value protects.
+  4. Mechanism - Show how action would work.
+  5. Readiness and audit - Test what the system can carry.
+  6. Narrative synthesis - Follow the change through someone's day.
+  7. Component status - See what's done and what is still open.
+  8. How would you like to proceed? - the Engine's A-E menu.
+- **Plain language first.** The purpose of the display is to make a complex philosophy understandable. Define each method term in one plain sentence the first time it appears, and give every number with its unit and what it counts.
+- **Chat visuals.** Every full run includes at least three aids built from the actual analysis: a causal aid in Phase 2, a tension aid in Phase 3, and an implementation or audit aid in Phase 4 or 5. Use Markdown tables for drivers, weights, who benefits and who bears cost, decision rules, scores and measures. Draw one inline diagram for the reinforcing loop or the branching decision when the session has a tool for inline visuals; otherwise use a labeled sequence or decision table. The visual reference is not needed for a chat-only run.
+- **Building the page, when asked.** Read `references/visual-blueprint-output.md` and `references/body-template.html` first. Write the body by filling the template: it holds the exact markup the stylesheet and the checker expect, so do not read or search the stylesheet. Use the completed analysis from the chat; do not redo it. Save the body to a file and the DDS Editorial paragraph to a plain-text file, then run the builder that sits beside this file:
+  - Styled standalone page (default): `python3 scripts/build_export.py body.html --title "<post title>" --editorial editorial.txt -o <short-name>.html`. The bundled stylesheet is inlined and the title, editorial, phase menu and colophon are added.
+  - SolveSomething WordPress: add `--wordpress` for the paste-ready fragment, with no colophon.
   - Add `--fictional` when the case uses fictional inputs.
-  The builder runs the structural checks in `scripts/check_export.py`. Fix any failure in the body and build again. Deliver the built file with the session's file-delivery tool as the last item of the response. When no shell with Python is available, write portable semantic HTML by hand as the visual reference describes, and say that the styled build was not available.
+  The builder runs the structural checks in `scripts/check_export.py`. Fix any failure in the body and build again. Reply with one or two lines and deliver the file as the last item. When no shell with Python is available, write portable semantic HTML by hand as the visual reference describes, and say that the styled build was not available.
 - **Author-neutral blueprints.** Never name William Hambleton Bishop or any of his sites as steward, owner, funder or data destination inside a blueprint. Where a steward is needed, use a neutral role. Attribution is limited to the Engine colophon in chat and portable exports, and to the site template on SolveSomething exports. The SolveSomething reader-action links in Phase 8 of a SolveSomething export are navigation, not stewardship.
 - **Immediate risk.** If the input describes risk of harm to the user or someone else, respond to that first and directly. A blueprint is not a substitute for immediate help.
 
@@ -85,7 +95,7 @@ For a new problem, proposal, or component, once sufficient context exists:
 - Do not insert a preliminary questionnaire
 - Do not stop because Phase 6 feels conclusive
 - Complete Phase 7 and end with Phase 8
-- After Phase 8, append the HTML handoff for a full run, then stop and wait for the user's next input
+- After Phase 8, add the one-line page offer described under RUNNING IN CLAUDE, then stop and wait for the user's next input
 
 During Phases 1-8, use no process commentary such as "Here is my analysis," "I am going to," or "A note before we begin." The blueprint speaks directly as public-facing text.
 
@@ -97,14 +107,14 @@ Phase 3 must satisfy the Engine's dialectical gates, including genuine loss, con
 
 ## VISUAL BLUEPRINT OUTPUT
 
-Read [Visual Blueprint Output](references/visual-blueprint-output.md) with the Engine and Knowledge Base for every full run. Build at least one causal aid, one tension aid, and one implementation or audit aid from the actual analysis. Apply the format and evidence checks in that reference before completing the run. Visuals support all eight phases and preserve the Engine’s mode, analysis, evidence rules, and stopping gate. Rendering depends on the destination. The Engine’s in-chat credit and interactive choices do not belong in a SolveSomething Single Posts article body.
+Read [Visual Blueprint Output](references/visual-blueprint-output.md) when an export is being built. A chat-only run follows the chat rules under RUNNING IN CLAUDE. Build at least one causal aid, one tension aid, and one implementation or audit aid from the actual analysis. Apply the format and evidence checks in that reference before completing the run. Visuals support all eight phases and preserve the Engine’s mode, analysis, evidence rules, and stopping gate. Rendering depends on the destination. The Engine’s in-chat credit and interactive choices do not belong in a SolveSomething Single Posts article body.
 
-**Default for a complete blueprint or Analysis Mode run: one analysis, two complete presentations in this order.**
+**When an export has been requested: one analysis, two presentations.** In Claude the default run is chat only, as stated under RUNNING IN CLAUDE. The two steps below describe a run where the user asked for the page as well.
 
 1. **Show the complete blueprint directly in the chat.** Begin with the editorial opening where applicable, then give the full eight phases with readable Markdown, case-specific diagrams or tables, and the Engine’s in-chat user choice. Keep substantive analysis, values, conditions, sources, and narrative visible. A summary followed by a file is an incomplete default response.
 2. **End with the complete HTML export.** Link the downloadable HTML as the last item. If the host cannot create files, place the full paste-ready HTML in a fenced code block at the very end. Do not print the same HTML in the reply when a download is available, unless requested. The chat and the export draw on the same reasoning, evidence and figures.
 
-A request for WordPress-ready HTML still receives both formats unless the user explicitly asks for HTML only, file only, chat only, or a limited deliverable. A targeted edit, follow-up, or excerpt can be answered on its own. When exporting an existing blueprint, use its completed analysis. Save or edit a website only when authorized.
+A request for WordPress-ready HTML made with the original problem receives both formats unless the user explicitly asks for HTML only, file only, chat only, or a limited deliverable. A request for the page made after the chat blueprint receives the page only. A targeted edit, follow-up, or excerpt can be answered on its own. When exporting an existing blueprint, use its completed analysis. Save or edit a website only when authorized.
 
 ### Resolve the output destination before writing
 
