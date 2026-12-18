@@ -1,6 +1,6 @@
 # Dialectic and Deconstruction Solutions (DDS)
 
-<img src="assets/dds-acorn.png" alt="The DDS acorn" width="120">
+<img src=".claude-plugin/icon.png" alt="The DDS acorn" width="120">
 
 Run any complex problem, any proposed solution, or any solution already in use through the DDS Engine v12.0 and receive a complete 8-phase blueprint: problem framing, deconstruction to a viable upstream entry point, the dialectic tensions in play, a mechanism with a feasibility check, a readiness audit, a narrative synthesis, component status, and a menu of next steps.
 
@@ -25,15 +25,12 @@ After the blueprint, choose from the Phase 8 menu: publish, solve the next compo
 
 ## What is inside
 
-One skill, `run-dds`, with these files:
+One skill, `run-dds`, made only of text files:
 
 - The DDS Engine v12.0 and the Unified Master Knowledge Base v12.0, which are the method.
-- The Visual Blueprint Output specification and a page template, which govern the HTML export.
-- `assets/dds-blueprint.css`, the stylesheet for the exported page. It uses system fonts and loads nothing from the internet.
-- `scripts/build_export.py`, which wraps a finished blueprint into one self-contained HTML file.
-- `scripts/check_export.py`, which checks that file's structure.
+- The Visual Blueprint Output specification, a page template, a stylesheet and assembly notes, which govern the HTML export.
 
-Both scripts use only the Python standard library. They read and write local files in the working folder, make no network requests, and collect no data. The plugin has no connectors and no outside services, stores nothing, and runs inside your own Claude plan. When a problem turns on current facts, Claude may use its own web search if you have it turned on.
+The plugin contains no scripts, programs, connectors or outside services. It installs nothing, sends nothing, stores nothing and collects no data. It runs inside your own Claude plan. When a problem turns on current facts, Claude may use its own web search if you have it turned on.
 
 ## License
 
