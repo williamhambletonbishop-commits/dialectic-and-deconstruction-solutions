@@ -1,1 +1,20 @@
-{}
+{
+  "name": "dialectic-and-deconstruction-solutions",
+  "version": "12.1.0",
+  "description": "Dialectic and Deconstruction Solutions (DDS): an 8-phase dialectical method for navigating complex personal, organizational, and civic problems. A process that strengthens our ability to hold tension with humility, resilience, and clarity.",
+  "author": {
+    "name": "William Hambleton Bishop",
+    "email": "williamhambletonbishop@gmail.com",
+    "url": "https://solvesomething.com"
+  },
+  "homepage": "https://solvesomething.com",
+  "keywords": [
+    "dds",
+    "dialectics",
+    "deconstruction",
+    "problem solving",
+    "civic solutions",
+    "blueprint"
+  ],
+  "license": "SEE LICENSE IN LICENSE"
+}
